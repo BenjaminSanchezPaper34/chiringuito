@@ -1,0 +1,107 @@
+/* Mode sombre « Lagon de nuit », généré par scripts/mode-sombre.py : ne pas éditer à la main.
+   Ne s'applique qu'en apparence sombre (appareil) ou sur choix du bouton soleil/lune.
+   Le bloc est écrit deux fois : @media (choix de l'appareil) et [data-theme=dark] (choix forcé). */
+
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  --papier: #0C1315;      /* fond de page (remplace le blanc) */
+  --papier-2: #111A1D;    /* fond alterné (remplace gray-50) */
+  --carte: #172327;       /* cartes, encadrés, champs (bg-white dans une section) */
+  --carte-2: #1E2C30;     /* puces, pastilles (gray-100/200) */
+  --bord: rgba(150, 195, 200, 0.16);
+  --encre: #ECE5D8;       /* titres (gray-900) */
+  --texte: #C8C1B4;       /* texte courant (gris chaud #575756) */
+  --texte-2: #9C978D;     /* texte secondaire (gris sable #8A8A89) */
+  --titre: #34C3CD;       /* lagon quand il est TEXTE (titres Parisienne, liens) */
+  --titre-fort: #62D4DB;  /* survol des liens lagon */
+  --nuit: #070B0D;        /* sections déjà sombres, encore plus profondes que le fond */
+  }
+:where(:root:not([data-theme="light"])) { color-scheme: dark; background: var(--papier); }
+:where(:root:not([data-theme="light"])) body { background: var(--papier); color: var(--texte); }
+:where(:root:not([data-theme="light"])) .bg-white:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: var(--carte); }
+:where(:root:not([data-theme="light"])) section.bg-white:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *), :where(:root:not([data-theme="light"])) body.bg-white { background-color: var(--papier); }
+:where(:root:not([data-theme="light"])) .bg-gray-50:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: var(--papier-2); }
+:where(:root:not([data-theme="light"])) :is(.bg-gray-100, .bg-gray-200):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: var(--carte-2); }
+:where(:root:not([data-theme="light"])) .bg-white\/95:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: rgb(23 35 39 / 0.95); }
+:where(:root:not([data-theme="light"])) .bg-white\/90:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: rgb(23 35 39 / 0.9); }
+:where(:root:not([data-theme="light"])) .bg-white\/80:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: rgb(23 35 39 / 0.8); }
+:where(:root:not([data-theme="light"])) .bg-white\/70:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: rgb(23 35 39 / 0.7); }
+:where(:root:not([data-theme="light"])) .bg-white\/60:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: rgb(23 35 39 / 0.6); }
+:where(:root:not([data-theme="light"])) .bg-white\/40:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: rgb(23 35 39 / 0.4); }
+:where(:root:not([data-theme="light"])) .bg-\[\#0F1B23\] { background-color: var(--nuit); }
+:where(:root:not([data-theme="light"])) .text-gray-900:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: var(--encre); }
+:where(:root:not([data-theme="light"])) :is(.text-text, .text-gray-600, .text-gray-700):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: var(--texte); }
+:where(:root:not([data-theme="light"])) :is(.text-text-light, .text-gray-400, .text-gray-500):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: var(--texte-2); }
+:where(:root:not([data-theme="light"])) .text-text-light\/60:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: rgb(156 151 141 / 0.6); }
+:where(:root:not([data-theme="light"])) .text-text-light\/70:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: rgb(156 151 141 / 0.7); }
+:where(:root:not([data-theme="light"])) .text-text-light\/80:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: rgb(156 151 141 / 0.8); }
+:where(:root:not([data-theme="light"])) .text-gray-300:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: rgb(156 151 141 / 0.6); }
+:where(:root:not([data-theme="light"])) .text-brand:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: var(--titre); }
+:where(:root:not([data-theme="light"])) :is(.hover\:text-brand:hover, .group:hover .group-hover\:text-brand):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: var(--titre); }
+:where(:root:not([data-theme="light"])) :is(.hover\:text-brand-dark:hover, .group:hover .group-hover\:text-brand-dark):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: var(--titre-fort); }
+:where(:root:not([data-theme="light"])) .group:hover .group-hover\:text-text:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: var(--encre); }
+:where(:root:not([data-theme="light"])) .placeholder-gray-400::placeholder { color: var(--texte-2); }
+:where(:root:not([data-theme="light"])) :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-gray-200\/60):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { border-color: var(--bord); }
+:where(:root:not([data-theme="light"])) .divide-gray-100 > * + *, :where(:root:not([data-theme="light"])) .divide-gray-200 > * + * { border-color: var(--bord); }
+:where(:root:not([data-theme="light"])) .menu-item-line { background-image: linear-gradient(to right, #2E3E42 33%, transparent 0%); }
+:where(:root:not([data-theme="light"])) :is(main, #avis, #partenaires) img:not([src$=".svg"]):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { filter: brightness(0.9); }
+:where(:root:not([data-theme="light"])) .artist-bg, :where(:root:not([data-theme="light"])) .gal-tile img { filter: brightness(0.92); }
+:where(:root:not([data-theme="light"])) :is(input, textarea, select):not([type=checkbox]):not([type=radio]):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: var(--carte); color: var(--encre); border-color: var(--bord); }
+}
+
+:root[data-theme="dark"] {
+  --papier: #0C1315;      /* fond de page (remplace le blanc) */
+  --papier-2: #111A1D;    /* fond alterné (remplace gray-50) */
+  --carte: #172327;       /* cartes, encadrés, champs (bg-white dans une section) */
+  --carte-2: #1E2C30;     /* puces, pastilles (gray-100/200) */
+  --bord: rgba(150, 195, 200, 0.16);
+  --encre: #ECE5D8;       /* titres (gray-900) */
+  --texte: #C8C1B4;       /* texte courant (gris chaud #575756) */
+  --texte-2: #9C978D;     /* texte secondaire (gris sable #8A8A89) */
+  --titre: #34C3CD;       /* lagon quand il est TEXTE (titres Parisienne, liens) */
+  --titre-fort: #62D4DB;  /* survol des liens lagon */
+  --nuit: #070B0D;        /* sections déjà sombres, encore plus profondes que le fond */
+}
+:where(:root[data-theme="dark"]) { color-scheme: dark; background: var(--papier); }
+:where(:root[data-theme="dark"]) body { background: var(--papier); color: var(--texte); }
+:where(:root[data-theme="dark"]) .bg-white:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: var(--carte); }
+:where(:root[data-theme="dark"]) section.bg-white:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *), :where(:root[data-theme="dark"]) body.bg-white { background-color: var(--papier); }
+:where(:root[data-theme="dark"]) .bg-gray-50:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: var(--papier-2); }
+:where(:root[data-theme="dark"]) :is(.bg-gray-100, .bg-gray-200):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: var(--carte-2); }
+:where(:root[data-theme="dark"]) .bg-white\/95:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: rgb(23 35 39 / 0.95); }
+:where(:root[data-theme="dark"]) .bg-white\/90:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: rgb(23 35 39 / 0.9); }
+:where(:root[data-theme="dark"]) .bg-white\/80:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: rgb(23 35 39 / 0.8); }
+:where(:root[data-theme="dark"]) .bg-white\/70:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: rgb(23 35 39 / 0.7); }
+:where(:root[data-theme="dark"]) .bg-white\/60:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: rgb(23 35 39 / 0.6); }
+:where(:root[data-theme="dark"]) .bg-white\/40:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: rgb(23 35 39 / 0.4); }
+:where(:root[data-theme="dark"]) .bg-\[\#0F1B23\] { background-color: var(--nuit); }
+:where(:root[data-theme="dark"]) .text-gray-900:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: var(--encre); }
+:where(:root[data-theme="dark"]) :is(.text-text, .text-gray-600, .text-gray-700):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: var(--texte); }
+:where(:root[data-theme="dark"]) :is(.text-text-light, .text-gray-400, .text-gray-500):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: var(--texte-2); }
+:where(:root[data-theme="dark"]) .text-text-light\/60:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: rgb(156 151 141 / 0.6); }
+:where(:root[data-theme="dark"]) .text-text-light\/70:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: rgb(156 151 141 / 0.7); }
+:where(:root[data-theme="dark"]) .text-text-light\/80:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: rgb(156 151 141 / 0.8); }
+:where(:root[data-theme="dark"]) .text-gray-300:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: rgb(156 151 141 / 0.6); }
+:where(:root[data-theme="dark"]) .text-brand:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: var(--titre); }
+:where(:root[data-theme="dark"]) :is(.hover\:text-brand:hover, .group:hover .group-hover\:text-brand):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: var(--titre); }
+:where(:root[data-theme="dark"]) :is(.hover\:text-brand-dark:hover, .group:hover .group-hover\:text-brand-dark):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: var(--titre-fort); }
+:where(:root[data-theme="dark"]) .group:hover .group-hover\:text-text:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: var(--encre); }
+:where(:root[data-theme="dark"]) .placeholder-gray-400::placeholder { color: var(--texte-2); }
+:where(:root[data-theme="dark"]) :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-gray-200\/60):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { border-color: var(--bord); }
+:where(:root[data-theme="dark"]) .divide-gray-100 > * + *, :where(:root[data-theme="dark"]) .divide-gray-200 > * + * { border-color: var(--bord); }
+:where(:root[data-theme="dark"]) .menu-item-line { background-image: linear-gradient(to right, #2E3E42 33%, transparent 0%); }
+:where(:root[data-theme="dark"]) :is(main, #avis, #partenaires) img:not([src$=".svg"]):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { filter: brightness(0.9); }
+:where(:root[data-theme="dark"]) .artist-bg, :where(:root[data-theme="dark"]) .gal-tile img { filter: brightness(0.92); }
+:where(:root[data-theme="dark"]) :is(input, textarea, select):not([type=checkbox]):not([type=radio]):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { background-color: var(--carte); color: var(--encre); border-color: var(--bord); }
+
+/* Bouton soleil/lune : une seule icône visible selon le thème effectif */
+.theme-toggle .icone-soleil { display: none; }
+:root[data-theme="dark"] .theme-toggle .icone-soleil { display: block; }
+:root[data-theme="dark"] .theme-toggle .icone-lune { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icone-soleil { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .icone-lune { display: none; }
+}

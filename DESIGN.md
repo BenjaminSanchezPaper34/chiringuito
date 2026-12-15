@@ -67,5 +67,26 @@ de la card (et de sa pill hero dérivée) EST l'identité visuelle de la soirée
 - Aucune animation sur les contenus utilitaires (cartes, prix, FAQ, légal)
 - Esthétique template gratuit, presets d'origine, deux moteurs sur un même élément
 
+## 6. Apparence : B, vrai thème sombre « Lagon de nuit » (15/12/2026)
+
+Choix B du kit `PAPER34-DESIGN-KIT/MODE-SOMBRE.md` : sombre automatique selon l'appareil, bouton
+soleil/lune pour forcer (à côté du burger sur mobile, en haut à droite sur ordinateur et dans
+l'en-tête lagon des sous-pages). Le clair est strictement inchangé : tout le sombre vit dans
+`css/sombre.css`, généré par `scripts/mode-sombre.py` (à relancer si une page est ajoutée).
+
+| Rôle | Sombre | Remplace |
+|------|--------|----------|
+| papier | `#0C1315` | blanc (fond de page) |
+| papier-2 | `#111A1D` | gray-50 (fond alterné) |
+| carte | `#172327` | bg-white dans une section (cartes, encadrés, popups) |
+| encre | `#ECE5D8` | gray-900 (titres) |
+| texte / texte-2 | `#C8C1B4` / `#9C978D` | gris chaud / gris sable |
+| titre | `#34C3CD` | bleu lagon quand il est texte (≥ 4,5:1) |
+| nuit | `#070B0D` | sections déjà sombres (galerie, artistes) |
+
+Zones qui gardent leurs couleurs : hero vidéo, galerie, artistes, footer lagon, menu mobile,
+burger, cards des soirées (leurs mondes chromatiques), en-têtes lagon des sous-pages.
+Photos atténuées à 90 %, jamais recolorées. 404 en clair assumé (`light only`).
+
 ---
 *Rétro-formalisé le 30/08/2026 — à valider par Benjamin (aucun impact visuel : constat de l'existant).*

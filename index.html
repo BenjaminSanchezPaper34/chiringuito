@@ -1158,6 +1158,11 @@
   <!-- Tailwind CSS -->
   <!-- Tailwind compile en build (css/tailwind.css) - plus de Play CDN au chargement -->
   <link rel="stylesheet" href="/css/tailwind.css"/>
+  <!-- MODE-SOMBRE:TETE (scripts/mode-sombre.py) -->
+  <meta name="color-scheme" content="light dark"/>
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/css/sombre.css"/>
+  <!-- /MODE-SOMBRE:TETE -->
 
   <style>
     /* Lenis smooth scroll */
@@ -1365,7 +1370,9 @@
 </head>
 
 <body class="bg-white text-text font-sans antialiased overflow-x-hidden">
-
+  <!-- MODE-SOMBRE:BOUTON -->
+  <button type="button" class="theme-toggle w-11 h-11 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white flex items-center justify-center hover:bg-white/25 transition-colors duration-300 fixed top-5 right-[4.25rem] md:right-6 z-[80]" aria-label="Passer en mode sombre" data-label-sombre="Passer en mode sombre" data-label-clair="Passer en mode clair"><svg class="icone-lune w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="icone-soleil w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+  <!-- /MODE-SOMBRE:BOUTON -->
   <!-- Mobile hamburger (hors nav pour etre au dessus de tout) -->
   <button id="hamburger" class="md:hidden fixed top-5 right-5 z-[80] w-11 h-11 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex flex-col items-center justify-center gap-[5px] transition-all duration-300" aria-label="Ouvrir le menu" aria-expanded="false">
     <span class="block w-5 h-[1.5px] bg-white transition-all duration-300 origin-center"></span>
@@ -1414,7 +1421,7 @@
       </a>
 
       <!-- CTA Reserver desktop (apparait au scroll avec le logo) -->
-      <a href="https://bookings.zenchef.com/results?rid=360974&pid=1001" target="_blank" rel="noopener noreferrer" id="nav-cta-desktop" class="saison-ouverte hidden md:inline-flex relative z-10 px-5 py-2 bg-white/15 backdrop-blur-md text-white border border-white/25 rounded-full text-xs font-semibold uppercase tracking-widest hover:bg-white/25 hover:border-white/40 transition-all duration-300" style="opacity: 0; pointer-events: none; transition: opacity 0.3s ease;">R&eacute;server</a>
+      <a href="https://bookings.zenchef.com/results?rid=360974&pid=1001" target="_blank" rel="noopener noreferrer" id="nav-cta-desktop" class="saison-ouverte hidden md:inline-flex md:mr-14 relative z-10 px-5 py-2 bg-white/15 backdrop-blur-md text-white border border-white/25 rounded-full text-xs font-semibold uppercase tracking-widest hover:bg-white/25 hover:border-white/40 transition-all duration-300" style="opacity: 0; pointer-events: none; transition: opacity 0.3s ease;">R&eacute;server</a>
 
       <!-- Desktop links (centered) -->
       <div class="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
@@ -4131,5 +4138,26 @@
       io.observe(section);
     })();
   </script>
+<!-- MODE-SOMBRE:PIED (scripts/mode-sombre.py) -->
+  <script>
+    (function () {
+      var b = document.querySelector('.theme-toggle'); if (!b) return;
+      var mq = window.matchMedia('(prefers-color-scheme: dark)'), html = document.documentElement;
+      var sys = function () { return mq.matches ? 'dark' : 'light'; };
+      var eff = function () { return html.dataset.theme || sys(); };
+      var maj = function () { b.setAttribute('aria-label', eff() === 'dark' ? b.dataset.labelClair : b.dataset.labelSombre); };
+      b.addEventListener('click', function () {
+        var s = eff() === 'dark' ? 'light' : 'dark';
+        // revenir au mode de l'appareil efface le choix (retour à l'automatique)
+        try {
+          if (s === sys()) { delete html.dataset.theme; localStorage.removeItem('theme'); }
+          else { html.dataset.theme = s; localStorage.setItem('theme', s); }
+        } catch (e) { html.dataset.theme = s; }
+        maj();
+      });
+      mq.addEventListener('change', maj); maj();
+    })();
+  </script>
+  <!-- /MODE-SOMBRE:PIED -->
 </body>
 </html>
