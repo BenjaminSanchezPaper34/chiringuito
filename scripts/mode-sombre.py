@@ -40,7 +40,7 @@ TOKENS = """
 """
 
 # Zones qui gardent leurs couleurs en sombre (déjà sombres ou peintes de leur propre monde)
-FIXE = ('#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, '
+FIXE = ('#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, '
         '.soiree-card, header.bg-gradient-to-b, .theme-fixe')
 HORS = f':not(:where({FIXE}) *)'
 
