@@ -13,6 +13,11 @@
   <link rel="stylesheet" href="/fonts/fonts.css"/>
   <!-- Tailwind compile en build (css/tailwind.css) - plus de Play CDN au chargement -->
   <link rel="stylesheet" href="/css/tailwind.css"/>
+  <!-- MODE-SOMBRE:TETE (scripts/mode-sombre.py) -->
+  <meta name="color-scheme" content="light dark"/>
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/css/sombre.css"/>
+  <!-- /MODE-SOMBRE:TETE -->
   <style>
     h2 { font-weight: 700; color: #111827; font-size: 1.05rem; margin: 2.2rem 0 .6rem; }
     p, li { font-size: 1rem; line-height: 1.7; color: #575756; }
@@ -26,7 +31,10 @@
 </head>
 <body class="bg-white text-text font-sans antialiased">
 
-  <header class="text-center pt-8 pb-6 px-6 bg-gradient-to-b from-brand to-brand-dark">
+  <header class="relative text-center pt-8 pb-6 px-6 bg-gradient-to-b from-brand to-brand-dark">
+    <!-- MODE-SOMBRE:BOUTON -->
+  <button type="button" class="theme-toggle w-11 h-11 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white flex items-center justify-center hover:bg-white/25 transition-colors duration-300 absolute top-4 right-4" aria-label="Passer en mode sombre" data-label-sombre="Passer en mode sombre" data-label-clair="Passer en mode clair"><svg class="icone-lune w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="icone-soleil w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+  <!-- /MODE-SOMBRE:BOUTON -->
     <a href="/" aria-label="Retour au site">
       <img src="../images/logo-blanc-chiringuito.svg" alt="Chiringuito Vias-Plage" class="h-20 mx-auto" width="160" height="80"/>
     </a>
@@ -83,5 +91,26 @@
       </nav>
     </footer>
   </main>
+<!-- MODE-SOMBRE:PIED (scripts/mode-sombre.py) -->
+  <script>
+    (function () {
+      var b = document.querySelector('.theme-toggle'); if (!b) return;
+      var mq = window.matchMedia('(prefers-color-scheme: dark)'), html = document.documentElement;
+      var sys = function () { return mq.matches ? 'dark' : 'light'; };
+      var eff = function () { return html.dataset.theme || sys(); };
+      var maj = function () { b.setAttribute('aria-label', eff() === 'dark' ? b.dataset.labelClair : b.dataset.labelSombre); };
+      b.addEventListener('click', function () {
+        var s = eff() === 'dark' ? 'light' : 'dark';
+        // revenir au mode de l'appareil efface le choix (retour à l'automatique)
+        try {
+          if (s === sys()) { delete html.dataset.theme; localStorage.removeItem('theme'); }
+          else { html.dataset.theme = s; localStorage.setItem('theme', s); }
+        } catch (e) { html.dataset.theme = s; }
+        maj();
+      });
+      mq.addEventListener('change', maj); maj();
+    })();
+  </script>
+  <!-- /MODE-SOMBRE:PIED -->
 </body>
 </html>
