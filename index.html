@@ -3708,16 +3708,21 @@
       if (!row) return;
       let down = false, startX = 0, startScroll = 0, moved = 0;
       row.addEventListener('pointerdown', (e) => {
+        moved = 0;
         if (e.button > 0 || e.pointerType === 'touch') return;
-        down = true; moved = 0; startX = e.clientX; startScroll = row.scrollLeft;
-        row.style.scrollSnapType = 'none';
-        row.classList.add('is-dragging');
+        down = true; startX = e.clientX; startScroll = row.scrollLeft;
       });
       row.addEventListener('pointermove', (e) => {
         if (!down) return;
         const dx = e.clientX - startX;
         moved = Math.abs(dx);
-        row.scrollLeft = startScroll - dx;
+        // le mode glisser (qui coupe les liens) ne s'active qu'au-dela de 5 px :
+        // un simple clic sur « Voir les photos » doit ouvrir la galerie
+        if (moved > 5 && !row.classList.contains('is-dragging')) {
+          row.classList.add('is-dragging');
+          row.style.scrollSnapType = 'none';
+        }
+        if (moved > 5) row.scrollLeft = startScroll - dx;
       });
       const end = () => {
         if (!down) return;
