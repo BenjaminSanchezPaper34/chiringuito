@@ -73,6 +73,10 @@ def regles(s):
     a(f'{p} :is(.hover\\:text-brand-dark:hover, .group:hover .group-hover\\:text-brand-dark){HORS} {{ color: var(--titre-fort); }}')
     a(f'{p} .group:hover .group-hover\\:text-text{HORS} {{ color: var(--encre); }}')
     a(f'{p} .placeholder-gray-400::placeholder {{ color: var(--texte-2); }}')
+    # Pages légales : textes sans classe, colorés par un <style> local (h2, p, li, a.lien)
+    a(f'{p} main h2:not([class]) {{ color: var(--encre); }}')
+    a(f'{p} main :is(p, li):not([class]) {{ color: var(--texte); }}')
+    a(f'{p} main a.lien {{ color: var(--titre); }}')
     # Bordures et filets
     a(f'{p} :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-gray-200\\/60){HORS} {{ border-color: var(--bord); }}')
     a(f'{p} .divide-gray-100 > * + *, {p} .divide-gray-200 > * + * {{ border-color: var(--bord); }}')

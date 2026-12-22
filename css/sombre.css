@@ -44,6 +44,9 @@
 :where(:root:not([data-theme="light"])) :is(.hover\:text-brand-dark:hover, .group:hover .group-hover\:text-brand-dark):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: var(--titre-fort); }
 :where(:root:not([data-theme="light"])) .group:hover .group-hover\:text-text:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: var(--encre); }
 :where(:root:not([data-theme="light"])) .placeholder-gray-400::placeholder { color: var(--texte-2); }
+:where(:root:not([data-theme="light"])) main h2:not([class]) { color: var(--encre); }
+:where(:root:not([data-theme="light"])) main :is(p, li):not([class]) { color: var(--texte); }
+:where(:root:not([data-theme="light"])) main a.lien { color: var(--titre); }
 :where(:root:not([data-theme="light"])) :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-gray-200\/60):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { border-color: var(--bord); }
 :where(:root:not([data-theme="light"])) .divide-gray-100 > * + *, :where(:root:not([data-theme="light"])) .divide-gray-200 > * + * { border-color: var(--bord); }
 :where(:root:not([data-theme="light"])) .menu-item-line { background-image: linear-gradient(to right, #2E3E42 33%, transparent 0%); }
@@ -90,6 +93,9 @@
 :where(:root[data-theme="dark"]) :is(.hover\:text-brand-dark:hover, .group:hover .group-hover\:text-brand-dark):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: var(--titre-fort); }
 :where(:root[data-theme="dark"]) .group:hover .group-hover\:text-text:not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { color: var(--encre); }
 :where(:root[data-theme="dark"]) .placeholder-gray-400::placeholder { color: var(--texte-2); }
+:where(:root[data-theme="dark"]) main h2:not([class]) { color: var(--encre); }
+:where(:root[data-theme="dark"]) main :is(p, li):not([class]) { color: var(--texte); }
+:where(:root[data-theme="dark"]) main a.lien { color: var(--titre); }
 :where(:root[data-theme="dark"]) :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-gray-200\/60):not(:where(#accueil, #galerie, #artistes, #contact, #mobile-menu, #navbar, #hamburger, .soiree-card, header.bg-gradient-to-b, .theme-fixe) *) { border-color: var(--bord); }
 :where(:root[data-theme="dark"]) .divide-gray-100 > * + *, :where(:root[data-theme="dark"]) .divide-gray-200 > * + * { border-color: var(--bord); }
 :where(:root[data-theme="dark"]) .menu-item-line { background-image: linear-gradient(to right, #2E3E42 33%, transparent 0%); }
