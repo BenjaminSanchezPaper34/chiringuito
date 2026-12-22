@@ -1825,7 +1825,8 @@
       <div class="max-w-5xl mx-auto">
         <div class="text-center mb-12">
           <h2 class="font-display text-5xl md:text-6xl lg:text-7xl text-brand mb-3 tracking-normal reveal">Profitez</h2>
-          <p class="text-sm md:text-base text-text-light tracking-wide reveal">R&eacute;servez vos bains de soleil et profitez de la plage.</p>
+          <p class="saison-ouverte text-sm md:text-base text-text-light tracking-wide reveal">R&eacute;servez vos bains de soleil et profitez de la plage.</p>
+          <p class="saison-hiver text-sm md:text-base text-text-light tracking-wide reveal">Bains de soleil en bois naturel, face &agrave; la M&eacute;diterran&eacute;e. Tarifs de la saison 2026.</p>
         </div>
 
         <!-- Pricing -->
@@ -1840,7 +1841,7 @@
             <p class="text-xs text-text-light mt-1">1&egrave;re ligne <span class="text-text-light/60">/ pers</span></p>
           </div>
         </div>
-        <p class="text-center text-text-light text-xs mb-10 reveal">R&eacute;servation conseill&eacute;e</p>
+        <p class="saison-ouverte text-center text-text-light text-xs mb-10 reveal">R&eacute;servation conseill&eacute;e</p>
 
         <!-- Photo grid (placeholder, photos a venir) -->
         <!-- <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
@@ -3938,6 +3939,8 @@
       // Phrase contextuelle : TOUJOURS positive, on invite TOUJOURS a venir
       // (jamais 'deconseille', jamais 'restez chez vous', jamais 'abrite' qui sonne anxiogene)
       function moodPhrase({ maxTemp, sunHours, precipProb, wind }) {
+        // Hivernage : ferme, donc jamais d'invitation a venir ou a reserver
+        if (document.documentElement.dataset.saison === 'hiver') return 'La plage se repose. On se retrouve les pieds dans le sable à la saison 2027.';
         maxTemp = maxTemp || 0;
         sunHours = sunHours || 0;
         precipProb = precipProb || 0;
