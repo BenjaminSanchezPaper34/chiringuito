@@ -32,8 +32,8 @@
   <!-- Geo -->
   <meta name="geo.region" content="FR-34"/>
   <meta name="geo.placename" content="Vias-Plage"/>
-  <meta name="geo.position" content="43.2917;3.4167"/>
-  <meta name="ICBM" content="43.2917, 3.4167"/>
+  <meta name="geo.position" content="43.28977;3.41569"/>
+  <meta name="ICBM" content="43.28977, 3.41569"/>
 
   <title>Restaurant de plage &agrave; Vias-Plage, plage priv&eacute;e &amp; bar | Chiringuito</title>
 
@@ -71,8 +71,8 @@
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 43.2917,
-      "longitude": 3.4167
+      "latitude": 43.28977,
+      "longitude": 3.41569
     },
     "openingHoursSpecification": [
       {
@@ -1205,6 +1205,12 @@
       #soireesRow .soiree-card { width: 380px; }
       #soireesRow::before, #soireesRow::after { flex-basis: calc(50vw - 190px - 1.5rem); }
     }
+    /* L'hiver, aucune soiree a venir a centrer : la bande se cale sur ses bords
+       (hors du fondu de 8 %) pour ne pas laisser une demi-page vide a droite. */
+    @media (min-width: 768px) {
+      [data-saison="hiver"] #soireesRow::before, [data-saison="hiver"] #soireesRow::after { flex-basis: calc(8vw - 1.5rem); }
+      [data-saison="hiver"] #soireesRow { scroll-snap-type: none; }
+    }
 
     /* ───────── Artist carousel (infinite, scrollable both ways) ───────── */
     .marquee-mask {
@@ -1288,7 +1294,7 @@
       background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 9999px;
-      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.15em;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em;
       text-transform: uppercase; color: white;
     }
     .artist-name {
@@ -1298,7 +1304,7 @@
     }
     @media (min-width: 768px) { .artist-name { font-size: 1.55rem; } }
     .artist-event {
-      font-size: 0.7rem; color: rgba(255, 255, 255, 0.75);
+      font-size: 0.75rem; color: rgba(255, 255, 255, 0.8);
       letter-spacing: 0.05em;
     }
 
@@ -1437,7 +1443,7 @@
 
     <!-- Mobile overlay : un seul bloc centre verticalement (plus de justify-between qui
          etirait l'ecran), hauteur dynamique + safe areas, scrollable sur les petits ecrans -->
-    <div id="mobile-menu" data-lenis-prevent class="fixed inset-0 z-[75] overflow-y-auto overscroll-contain opacity-0 pointer-events-none transition-opacity duration-300" style="background: linear-gradient(165deg, #009BA4 0%, #007A82 50%, #005F66 100%);">
+    <div id="mobile-menu" inert data-lenis-prevent class="fixed inset-0 z-[75] overflow-y-auto overscroll-contain opacity-0 pointer-events-none transition-opacity duration-300" style="background: linear-gradient(165deg, #009BA4 0%, #007A82 50%, #005F66 100%);">
       <div class="min-h-full flex flex-col items-center justify-center gap-8 [@media(max-height:700px)]:gap-5 px-8 pt-[calc(env(safe-area-inset-top)+5.5rem)] [@media(max-height:700px)]:pt-[calc(env(safe-area-inset-top)+4.5rem)] pb-[calc(env(safe-area-inset-bottom)+2.5rem)] [@media(max-height:700px)]:pb-[calc(env(safe-area-inset-bottom)+1.5rem)]">
 
         <!-- Logo -->
@@ -1551,7 +1557,7 @@
         </div>
 
         <!-- CTA Voir la carte (mobile uniquement) - meme style pill que les autres CTAs, teinte brand -->
-        <a href="/carte/" class="magnetic-btn md:hidden inline-flex items-center gap-2 bg-brand/30 backdrop-blur-md border border-brand/50 text-white px-7 py-3 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-widest hover:bg-brand/45 hover:border-brand/70 transition-all duration-300 mb-10">
+        <a href="/carte/" class="magnetic-btn md:hidden inline-flex items-center gap-2 bg-brand/30 backdrop-blur-md border border-brand/50 text-white px-7 py-3 rounded-full text-sm font-semibold uppercase tracking-widest hover:bg-brand/45 hover:border-brand/70 transition-all duration-300 mb-10">
           Voir la carte
         </a>
         <!-- Espace mb-10 pour desktop -->
@@ -1833,12 +1839,12 @@
         <div class="flex items-center justify-center gap-8 md:gap-12 mb-6 reveal">
           <div class="text-center">
             <span class="text-2xl font-bold text-brand"><span class="counter" data-target="20">0</span>&euro;</span>
-            <p class="text-xs text-text-light mt-1">Transat <span class="text-text-light/60">/ pers</span></p>
+            <p class="text-xs text-text-light mt-1">Transat <span class="text-text-light">/ pers</span></p>
           </div>
           <div class="w-px h-10 bg-gray-200"></div>
           <div class="text-center">
             <span class="text-2xl font-bold text-brand"><span class="counter" data-target="25">0</span>&euro;</span>
-            <p class="text-xs text-text-light mt-1">1&egrave;re ligne <span class="text-text-light/60">/ pers</span></p>
+            <p class="text-xs text-text-light mt-1">1&egrave;re ligne <span class="text-text-light">/ pers</span></p>
           </div>
         </div>
         <p class="saison-ouverte text-center text-text-light text-xs mb-10 reveal">R&eacute;servation conseill&eacute;e</p>
@@ -1873,9 +1879,9 @@
           <div class="flex items-center justify-between mb-4 px-1">
             <div class="flex items-center gap-2 text-brand">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-              <p class="text-[11px] font-semibold tracking-[0.2em] uppercase">M&eacute;t&eacute;o Vias-Plage</p>
+              <p class="text-xs font-semibold tracking-[0.2em] uppercase">M&eacute;t&eacute;o Vias-Plage</p>
             </div>
-            <p class="text-[10px] text-text-light/70" id="weather-updated"></p>
+            <p class="text-xs text-text-light" id="weather-updated"></p>
           </div>
           <!-- Daily forecast (3 days) - dividers verticaux seulement, aucun fond -->
           <div class="grid grid-cols-3 mb-4" id="weather-days">
@@ -2033,7 +2039,7 @@
 
         <!-- Title -->
         <div class="text-center mb-14 md:mb-16">
-          <p class="text-xs md:text-sm font-medium tracking-[0.3em] uppercase text-brand/70 mb-3 reveal">Les soir&eacute;es de la saison</p>
+          <p class="text-xs md:text-sm font-medium tracking-[0.3em] uppercase text-brand mb-3 reveal">Les soir&eacute;es de la saison</p>
           <h2 class="font-display text-5xl md:text-6xl lg:text-7xl text-brand mb-4 tracking-normal reveal">Dansez</h2>
           <p class="text-sm md:text-base text-text-light tracking-wide reveal max-w-xl mx-auto">DJ sets, ambiance festival, cocktails les pieds dans le sable.<br class="hidden md:block"> Les rendez-vous incontournables de la saison 2026.</p>
         </div>
@@ -2051,7 +2057,7 @@
             <div class="relative p-8 md:p-9 h-full flex flex-col">
               <!-- Status badge : terminee -->
               <div class="flex items-center justify-between mb-8">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 text-[10px] font-semibold uppercase tracking-widest text-orange-800/70">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 text-xs font-semibold uppercase tracking-widest text-orange-800/70">
                   <span class="w-1.5 h-1.5 rounded-full bg-orange-800/40"></span>
                   Termin&eacute;e
                 </span>
@@ -2062,7 +2068,7 @@
               <h3 class="font-display text-3xl md:text-4xl text-orange-900 leading-tight mb-3 whitespace-nowrap">Opening Party</h3>
               <p class="text-sm text-orange-900/70 leading-relaxed mb-8 flex-1">Lancement de saison avec <strong class="text-orange-950">Bon Entendeur</strong> en t&ecirc;te d'affiche. Une nuit inoubliable face mer&nbsp;: merci &agrave; tous&nbsp;!</p>
               <!-- CTA : galerie photos de la soiree (Paper34) -->
-              <a href="https://www.paper34.fr/galerie/chiringuito-opening" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full bg-white text-orange-600 px-5 py-3.5 rounded-full text-sm font-bold uppercase tracking-widest hover:gap-3 hover:scale-[1.02] shadow-md hover:shadow-lg transition-all duration-300">
+              <a href="https://www.paper34.fr/galerie/chiringuito-opening" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full bg-white text-orange-700 px-5 py-3.5 rounded-full text-sm font-bold uppercase tracking-widest hover:gap-3 hover:scale-[1.02] shadow-md hover:shadow-lg transition-all duration-300">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                 Voir les photos
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
@@ -2076,7 +2082,7 @@
             <div class="relative p-8 md:p-9 h-full flex flex-col">
               <!-- Status badge -->
               <div class="flex items-center justify-between mb-8">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 text-[10px] font-semibold uppercase tracking-widest text-green-800/70">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 text-xs font-semibold uppercase tracking-widest text-green-800/70">
                   <span class="w-1.5 h-1.5 rounded-full bg-green-800/40"></span>
                   Termin&eacute;e
                 </span>
@@ -2101,7 +2107,7 @@
             <div class="relative p-8 md:p-9 h-full flex flex-col">
               <!-- Status badge : terminee -->
               <div class="flex items-center justify-between mb-8">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[10px] font-semibold uppercase tracking-widest text-white/70">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold uppercase tracking-widest text-white/70">
                   <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
                   Termin&eacute;e
                 </span>
@@ -2126,7 +2132,7 @@
             <div class="relative p-8 md:p-9 h-full flex flex-col">
               <!-- Status badge : terminee -->
               <div class="flex items-center justify-between mb-8">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[10px] font-semibold uppercase tracking-widest text-white/70">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold uppercase tracking-widest text-white/70">
                   <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
                   Termin&eacute;e
                 </span>
@@ -2137,7 +2143,7 @@
               <h3 class="font-display text-3xl md:text-4xl text-white leading-tight mb-3 whitespace-nowrap">Aperol Pop-Up</h3>
               <p class="text-sm text-white/90 leading-relaxed mb-8 flex-1">L'Aperol Pop-Up s'est install&eacute; au Chiringuito avec <strong class="text-white">Joachim Pastor</strong> et <strong class="text-white">Chambre Noire</strong> aux platines. Spritz face mer et animations exclusives&nbsp;: salud &agrave; tous&nbsp;!</p>
               <!-- CTA : galerie photos de la soiree (Paper34) -->
-              <a href="https://www.paper34.fr/galerie/chiringuito-aperol" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full bg-white text-[#E63E00] px-5 py-3.5 rounded-full text-sm font-bold uppercase tracking-widest hover:gap-3 hover:scale-[1.02] shadow-md hover:shadow-lg transition-all duration-300">
+              <a href="https://www.paper34.fr/galerie/chiringuito-aperol" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full bg-white text-[#BF3400] px-5 py-3.5 rounded-full text-sm font-bold uppercase tracking-widest hover:gap-3 hover:scale-[1.02] shadow-md hover:shadow-lg transition-all duration-300">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                 Voir les photos
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
@@ -2155,7 +2161,7 @@
             <div class="relative p-8 md:p-9 h-full flex flex-col">
               <!-- Status badge -->
               <div class="flex items-center justify-between mb-8">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 text-[10px] font-semibold uppercase tracking-widest text-teal-800/70">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 text-xs font-semibold uppercase tracking-widest text-teal-800/70">
                   <span class="w-1.5 h-1.5 rounded-full bg-teal-800/40"></span>
                   Termin&eacute;e
                 </span>
@@ -2192,7 +2198,7 @@
               Me pr&eacute;venir des dates
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </button>
-            <p class="text-[11px] text-text-light/60 mt-4 tracking-wide">Gratuit &middot; D&eacute;sinscription en un clic</p>
+            <p class="text-xs text-text-light mt-4 tracking-wide">Gratuit &middot; D&eacute;sinscription en un clic</p>
           </div>
         </div>
 
@@ -2492,7 +2498,7 @@
               <p class="text-xs text-text-light">Plage priv&eacute;e &middot; Vias-Plage</p>
             </div>
           </div>
-          <a href="https://www.instagram.com/chiringuitovias/" target="_blank" rel="noopener noreferrer" class="magnetic-btn inline-flex items-center gap-2 bg-brand/15 backdrop-blur-md text-brand border border-brand/25 px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-widest hover:bg-brand/25 hover:border-brand/40 transition-all duration-300">
+          <a href="https://www.instagram.com/chiringuitovias/" target="_blank" rel="noopener noreferrer" class="magnetic-btn inline-flex items-center gap-2 bg-brand/15 backdrop-blur-md text-brand border border-brand/25 px-5 py-2 rounded-full text-sm font-semibold uppercase tracking-widest hover:bg-brand/25 hover:border-brand/40 transition-all duration-300">
             Suivre
           </a>
         </div>
@@ -2531,19 +2537,19 @@
 
           <a href="https://www.instagram.com/chiringuitovias/" target="_blank" rel="noopener noreferrer" class="ig-stat-link text-center group" aria-label="Voir Instagram (14 239 abonnés)">
             <span class="text-2xl md:text-3xl font-bold text-brand tabular-nums group-hover:text-brand-dark transition-colors" data-ig-stat="followers" data-target="14239" data-format="k">14,2K</span>
-            <p class="text-xs text-text-light mt-1 group-hover:text-text transition-colors">Abonn&eacute;s <span class="text-text-light/60">Instagram</span></p>
+            <p class="text-xs text-text-light mt-1 group-hover:text-text transition-colors">Abonn&eacute;s <span class="text-text-light">Instagram</span></p>
           </a>
           <div class="w-px h-10 bg-gray-200 hidden md:block"></div>
 
           <a href="https://www.facebook.com/chiringuitovias/" target="_blank" rel="noopener noreferrer" class="ig-stat-link text-center group" aria-label="Voir Facebook (10 127 fans)">
             <span class="text-2xl md:text-3xl font-bold text-brand tabular-nums group-hover:text-brand-dark transition-colors" data-ig-stat="fbFollowers" data-target="10127" data-format="k">10,1K</span>
-            <p class="text-xs text-text-light mt-1 group-hover:text-text transition-colors">Fans <span class="text-text-light/60">Facebook</span></p>
+            <p class="text-xs text-text-light mt-1 group-hover:text-text transition-colors">Fans <span class="text-text-light">Facebook</span></p>
           </a>
           <div class="w-px h-10 bg-gray-200 hidden md:block"></div>
 
           <a href="https://www.tiktok.com/@chiringuitovias" target="_blank" rel="noopener noreferrer" class="ig-stat-link text-center group" aria-label="Voir TikTok (258 abonnés)">
             <span class="text-2xl md:text-3xl font-bold text-brand tabular-nums group-hover:text-brand-dark transition-colors" data-ig-stat="tiktokFollowers" data-target="258" data-format="k">258</span>
-            <p class="text-xs text-text-light mt-1 group-hover:text-text transition-colors">Abonn&eacute;s <span class="text-text-light/60">TikTok</span></p>
+            <p class="text-xs text-text-light mt-1 group-hover:text-text transition-colors">Abonn&eacute;s <span class="text-text-light">TikTok</span></p>
           </a>
           <div class="w-px h-10 bg-gray-200 hidden md:block"></div>
 
@@ -2555,13 +2561,13 @@
 
           <a href="https://search.google.com/local/reviews?placeid=ChIJazcpXeQXsRIRkwBwXjrxp1o" target="_blank" rel="noopener noreferrer" class="ig-stat-link text-center group" aria-label="Voir les avis Google (note moyenne 4,5/5)">
             <span class="text-2xl md:text-3xl font-bold text-brand tabular-nums group-hover:text-brand-dark transition-colors"><span data-ig-stat="rating" data-target="4.5" data-decimals="1">4,5</span><span class="text-yellow-500 ml-0.5">&#9733;</span></span>
-            <p class="text-xs text-text-light mt-1 group-hover:text-text transition-colors">Note <span class="text-text-light/60">moyenne</span></p>
+            <p class="text-xs text-text-light mt-1 group-hover:text-text transition-colors">Note <span class="text-text-light">moyenne</span></p>
           </a>
           <div class="w-px h-10 bg-gray-200 hidden md:block"></div>
 
           <a href="https://search.google.com/local/reviews?placeid=ChIJazcpXeQXsRIRkwBwXjrxp1o" target="_blank" rel="noopener noreferrer" class="ig-stat-link text-center group" aria-label="Voir tous les avis clients">
             <span class="text-2xl md:text-3xl font-bold text-brand tabular-nums group-hover:text-brand-dark transition-colors" data-ig-stat="reviews" data-target="6416" data-format="k">6,4K</span>
-            <p class="text-xs text-text-light mt-1 group-hover:text-text transition-colors">Avis <span class="text-text-light/60">clients</span></p>
+            <p class="text-xs text-text-light mt-1 group-hover:text-text transition-colors">Avis <span class="text-text-light">clients</span></p>
           </a>
 
         </div>
@@ -2840,7 +2846,7 @@
 
         <input type="hidden" name="_subject" value="Nouvelle inscription newsletter Chiringuito" />
         <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
-        <button type="submit" class="w-full py-3 rounded-xl bg-[#009BA4] hover:bg-[#007A82] text-white font-medium tracking-wide transition shadow-md hover:shadow-lg mt-2">
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#007A82] hover:bg-[#005F66] text-white font-medium tracking-wide transition shadow-md hover:shadow-lg mt-2">
           Je m'inscris
         </button>
       </form>
@@ -3106,6 +3112,7 @@
         menuOpen = !menuOpen;
         hamburger.classList.toggle('hamburger-active', menuOpen);
         hamburger.setAttribute('aria-expanded', menuOpen);
+        mobileMenu.inert = !menuOpen;
         mobileMenu.classList.toggle('opacity-0', !menuOpen);
         mobileMenu.classList.toggle('pointer-events-none', !menuOpen);
         document.body.classList.toggle('overflow-hidden', menuOpen);
@@ -3117,11 +3124,15 @@
         menuOpen = false;
         hamburger.classList.remove('hamburger-active');
         hamburger.setAttribute('aria-expanded', 'false');
+        mobileMenu.inert = true;
         mobileMenu.classList.add('opacity-0', 'pointer-events-none');
         document.body.classList.remove('overflow-hidden');
       }
 
       mobileLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menuOpen) { closeMobileMenu(); hamburger.focus(); }
+      });
 
       // ---- Menu toggle (show/hide the carte) ----
       const menuToggle = document.getElementById('menu-toggle');
@@ -4042,10 +4053,10 @@
           const desc = classify({ sunHours: d.sunHours, cloudPct: d.cloudPct, precipProb: d.precipProb });
           return (
             '<div class="' + (i > 0 ? 'border-l border-gray-100 ' : '') + 'px-2 py-4 text-center">' +
-              '<p class="text-[10px] font-semibold tracking-[0.18em] uppercase text-text-light mb-1.5">' + d.label + '</p>' +
+              '<p class="text-xs font-semibold tracking-[0.18em] uppercase text-text-light mb-1.5">' + d.label + '</p>' +
               '<div class="text-3xl leading-none mb-1.5" title="' + desc.label + '">' + desc.emoji + '</div>' +
-              '<p class="text-[11px] text-text-light/80">' + desc.label + '</p>' +
-              '<p class="mt-1.5 text-sm font-semibold text-text tabular-nums">' + d.tmin + '° <span class="text-text-light/50">/</span> ' + d.tmax + '°</p>' +
+              '<p class="text-xs text-text-light">' + desc.label + '</p>' +
+              '<p class="mt-1.5 text-sm font-semibold text-text tabular-nums">' + d.tmin + '° <span class="text-text-light">/</span> ' + d.tmax + '°</p>' +
             '</div>'
           );
         }).join('');

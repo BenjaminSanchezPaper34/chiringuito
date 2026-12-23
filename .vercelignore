@@ -1,0 +1,11 @@
+# Fichiers de travail : dans le depot, jamais servis sur le site
+/DESIGN.md
+/README.md
+/scripts
+/data
+/tailwind.config.js
+/css/tailwind.src.css
+/email/README.md
+/.claude
+/.indexnow-key
+/node_modules

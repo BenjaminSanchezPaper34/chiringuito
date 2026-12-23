@@ -9,3 +9,15 @@
    Bascule de toutes les pages d'un coup : node scripts/saison.mjs hiver|ouvert */
 [data-saison="hiver"] .saison-ouverte { display: none !important; }
 :root:not([data-saison="hiver"]) .saison-hiver { display: none !important; }
+
+/* ── Contraste (AA, 4,5:1) ───────────────────────────────────────────────
+   Le bleu lagon #009BA4 ne fait que 3,4:1 sur blanc : il reste la couleur des
+   grands titres et des aplats, mais les petits textes et les fonds de boutons
+   à texte blanc passent au lagon profond (5,1:1). Les sections déjà sombres
+   gardent le lagon clair. :where() = spécificité d'une simple classe, pour que
+   les survols et la couche sombre (css/sombre.css) gardent la main. */
+.text-brand:where(:not(.font-display, .text-2xl, .text-3xl, .text-4xl, .text-5xl, svg, #galerie *, #artistes *)) { color: #007A82; }
+/* sur un aplat lagon pâle, un cran plus foncé pour tenir 4,5:1 */
+.text-brand:where(.bg-brand\/10, .bg-brand\/15) { color: #006B72; }
+.bg-brand:where(.text-white) { background-color: #007A82; }
+.hover\:bg-brand-dark:where(.text-white):hover { background-color: #005F66; }
