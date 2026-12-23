@@ -17,5 +17,7 @@
    gardent le lagon clair. :where() = spécificité d'une simple classe, pour que
    les survols et la couche sombre (css/sombre.css) gardent la main. */
 .text-brand:where(:not(.font-display, .text-2xl, .text-3xl, .text-4xl, .text-5xl, svg, #galerie *, #artistes *)) { color: #007A82; }
+/* sur un aplat lagon pâle, un cran plus foncé pour tenir 4,5:1 */
+.text-brand:where(.bg-brand\/10, .bg-brand\/15) { color: #006B72; }
 .bg-brand:where(.text-white) { background-color: #007A82; }
 .hover\:bg-brand-dark:where(.text-white):hover { background-color: #005F66; }
