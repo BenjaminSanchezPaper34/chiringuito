@@ -15,10 +15,10 @@
 | Nom | Hex | Variable (Tailwind) | Rôle (argumenté) |
 |-----|-----|---------------------|------------------|
 | Bleu lagon | `#009BA4` | `brand` | L'unique décision chromatique permanente du système : CTA de réservation, liens, titres de section, fond du footer. C'est le bleu du logo — il relie le site à l'enseigne physique. |
-| Lagon profond | `#007A82` | `brand-dark` | États hover du bleu lagon et cœur du dégradé footer. Jamais utilisé seul comme accent. |
+| Lagon profond | `#007A82` | `brand-dark` | États hover du bleu lagon et cœur du dégradé footer. Depuis le 23/12/2026, aussi le lagon des petits textes et des boutons à texte blanc (5,1:1, le `brand` ne fait que 3,4:1). |
 | Lagon clair | `#00B8C4` | `brand-light` | Respirations ponctuelles (dégradés, icônes) — jamais porteur d'action. |
 | Gris chaud | `#575756` | `text` | Texte courant — gris chaud plutôt que noir, hérité de la papeterie du lieu. |
-| Gris sable | `#8A8A89` | `text-light` | Texte secondaire, sous-titres, microcopies. |
+| Gris sable | `#6E6E6D` | `text-light` | Texte secondaire, sous-titres, microcopies (foncé le 23/12/2026 : 5,1:1 sur blanc). |
 | Blanc / gris pâle | `#FFFFFF` / `gray-50` | — | Alternance des fonds de section (voir Interdits). |
 
 **Exception maîtrisée — les cards soirées** : chaque événement a droit à son propre monde

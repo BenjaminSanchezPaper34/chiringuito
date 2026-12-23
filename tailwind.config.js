@@ -8,7 +8,7 @@ module.exports = {
         'brand-dark': '#007A82',
         'brand-light': '#00B8C4',
         text: '#575756',
-        'text-light': '#8A8A89',
+        'text-light': '#6E6E6D',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
