@@ -1518,6 +1518,10 @@
           <span class="opacity-70">Vias-Plage</span>
         </div>
 
+        <!-- Voeux de fin d'annee : disparait tout seul le 3 janvier 2027 (heure du visiteur) -->
+        <p id="hero-voeux" class="font-display text-white text-3xl md:text-4xl lg:text-5xl leading-tight max-w-xs md:max-w-none mb-7" style="text-shadow: 0 2px 18px rgba(0,0,0,0.45); text-wrap: balance;">Toute l'&eacute;quipe vous souhaite de belles f&ecirc;tes de fin d'ann&eacute;e</p>
+        <script>if (new Date() >= new Date(2027, 0, 3)) document.getElementById('hero-voeux').remove();</script>
+
         <!-- CTA hero d'hiver : la saison est finie, on renvoie vers la galerie du Closing.
              (Variante newsletter : bouton onclick=openNewsletterPopup, cf. historique git.) -->
         <a href="https://www.paper34.fr/galerie/chiringuito-closing" target="_blank" rel="noopener noreferrer" class="saison-hiver hero-glow-cta magnetic-btn inline-flex items-center gap-2.5 bg-gradient-to-r from-[#7FDCE6] via-[#38C6D4] to-[#F5B95C] text-teal-900 px-6 sm:px-9 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-bold uppercase tracking-widest hover:scale-[1.03] hover:-translate-y-0.5 transition-all duration-300 mb-6">
